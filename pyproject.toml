@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kafka-weather-pipeline"
+version = "1.0.0"
+description = "Kafka-based pipeline that fetches weather data from OpenWeatherMap and persists it to PostgreSQL"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["kafka_weather_pipeline/tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short --strict-markers"
+
+[tool.setuptools.packages.find]
+include = ["kafka_weather_pipeline*"]
